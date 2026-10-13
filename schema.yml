@@ -187,6 +187,18 @@ paths:
       responses:
         '200':
           description: No response body
+  /logging-message/:
+    get:
+      operationId: logging_message_retrieve
+      tags:
+      - logging-message
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
   /post-data/:
     post:
       operationId: post_data_create

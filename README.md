@@ -20,3 +20,4 @@ Documentation for each example in this project will be seperated into specific m
 - [Creating a Custom User Model](docs/5_CREATING_CUSTOM_USER_MODEL.md)
 - [Custom Management Commands](docs/6_CUSTOM_COMMANDS.md)
 - [Generating QR Codes and Barcodes](docs/7_GENERATING_QR_AND_BARCODES.md)
+- [Configuring Logging](docs/8_CONFIGURING_LOGGING.md)

@@ -100,3 +100,13 @@
 ## Updated
 
 - Updated `README.md`
+
+## [0.10.0] - 2026-10-14
+
+## Added
+
+- Added Logging Configuration.
+
+## Updated
+
+- Updated `README.md`

@@ -24,9 +24,14 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/docs", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
     path("api/schema", SpectacularAPIView.as_view(), name="schema"),
-    path("get-data/", views.get_data, name="get_data"),
-    path("post-data/", views.post_data, name="post_data"),
-    path("send-email/", views.send_email_to_user, name="send_email_to_user"),
+    
     path("generate-qrcode/", views.generate_qrcode, name="generate_qrcode"),
     path("generate-barcode/", views.generate_barcode, name="generate_barcode"),
+    
+    path("get-data/", views.get_data, name="get_data"),
+    path("post-data/", views.post_data, name="post_data"),
+    
+    path("send-email/", views.send_email_to_user, name="send_email_to_user"),
+    
+    path("logging-message/", views.logging_message, name="logging_message"),
 ]

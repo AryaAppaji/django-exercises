@@ -11,6 +11,7 @@ from rest_framework.decorators import api_view
 import barcode
 from barcode.writer import ImageWriter
 import qrcode
+import logging
 
 
 api_base_url: str = settings.DUMMY_API_URL
@@ -110,5 +111,20 @@ def generate_barcode(request) -> JsonResponse:
         barcode_obj.write(buffer)
         base64_image = base64.b64encode(buffer.getvalue()).decode("utf-8")
         return JsonResponse({"barcode": base64_image})
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=500)
+
+
+@api_view(["GET"])
+def logging_message(request) -> JsonResponse:
+    try:
+        logger = logging.getLogger(__name__)
+        logger.debug("This is a test debug message.")
+        logger.info("This is a test info message.")
+        logger.warning("This is a test warning message.")
+        logger.error("This is a test error message.")
+        logger.critical("This is a test critical message.")
+
+        return JsonResponse({"message": "Log message sent successfully."})
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=500)
