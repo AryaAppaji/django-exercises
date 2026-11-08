@@ -151,6 +151,18 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /cache-usage/:
+    get:
+      operationId: cache_usage_retrieve
+      tags:
+      - cache-usage
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
   /generate-barcode/:
     get:
       operationId: generate_barcode_retrieve

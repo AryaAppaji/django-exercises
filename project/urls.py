@@ -24,6 +24,8 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/docs", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
     path("api/schema", SpectacularAPIView.as_view(), name="schema"),
+
+    path("cache-usage/", views.cache_usage, name="cache_usage"),
     
     path("generate-qrcode/", views.generate_qrcode, name="generate_qrcode"),
     path("generate-barcode/", views.generate_barcode, name="generate_barcode"),

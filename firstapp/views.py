@@ -12,7 +12,9 @@ import barcode
 from barcode.writer import ImageWriter
 import qrcode
 import logging
-
+from django.core.cache import cache
+from coreapp.models import CustomUser
+import time
 
 api_base_url: str = settings.DUMMY_API_URL
 
@@ -128,3 +130,48 @@ def logging_message(request) -> JsonResponse:
         return JsonResponse({"message": "Log message sent successfully."})
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=500)
+
+
+@api_view(["GET"])
+def cache_usage(request):
+    logger = logging.getLogger(__name__)
+
+    cache_key = "test_cache_key"
+
+    # Measure database query execution time
+    start_time = time.perf_counter()
+
+    users = list(CustomUser.objects.filter(is_superuser=False).values())
+
+    end_time = time.perf_counter()
+
+    db_time = end_time - start_time
+
+    # Store evaluated data in Redis
+    cache.set(cache_key, users, timeout=300)
+
+    # Measure cache retrieval time
+    start_time = time.perf_counter()
+
+    cached_users = cache.get(cache_key)
+
+    end_time = time.perf_counter()
+
+    cache_time = end_time - start_time
+
+    logger.info(f"Database execution time: {db_time:.6f} seconds")
+    logger.info(f"Cache retrieval time: {cache_time:.6f} seconds")
+
+    improvement = ((db_time - cache_time) / db_time) * 100 if db_time > 0 else 0
+
+    return JsonResponse(
+        {
+            "users": cached_users,
+            "performance": {
+                "database_time_seconds": round(db_time, 6),
+                "cache_time_seconds": round(cache_time, 6),
+                "time_saved_seconds": round(db_time - cache_time, 6),
+                "improvement_percentage": round(improvement, 2),
+            },
+        }
+    )
