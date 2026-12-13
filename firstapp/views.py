@@ -3,7 +3,7 @@ import base64
 import httpx
 from django.conf import settings
 from django.core.mail import send_mail
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from drf_spectacular.utils import (
     extend_schema,
 )
@@ -15,6 +15,8 @@ import logging
 from django.core.cache import cache
 from coreapp.models import CustomUser
 import time
+from django.template.loader import render_to_string
+from playwright.sync_api import sync_playwright
 
 api_base_url: str = settings.DUMMY_API_URL
 
@@ -133,7 +135,7 @@ def logging_message(request) -> JsonResponse:
 
 
 @api_view(["GET"])
-def cache_usage(request):
+def cache_usage(request) -> JsonResponse:
     logger = logging.getLogger(__name__)
 
     cache_key = "test_cache_key"
@@ -175,3 +177,20 @@ def cache_usage(request):
             },
         }
     )
+
+def users_page(request) -> HttpResponse:
+    users = CustomUser.objects.filter(is_superuser=False)
+
+    html_output = render_to_string("users_pdf.html", {"users":users}, request)
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.set_content(html_output, wait_until="networkidle")
+        pdf_bytes = page.pdf(format="A4", print_background=True)
+        browser.close()
+
+    response = HttpResponse(pdf_bytes, content_type="application/pdf")    
+    response["Content-Disposition"] = "inline; filename='users_list.pdf'"
+
+    return response

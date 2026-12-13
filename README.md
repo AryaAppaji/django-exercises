@@ -22,3 +22,4 @@ Documentation for each example in this project will be seperated into specific m
 - [Generating QR Codes and Barcodes](docs/7_GENERATING_QR_AND_BARCODES.md)
 - [Configuring Logging](docs/8_CONFIGURING_LOGGING.md)
 - [Caching with Redis](docs/9_CACHING_WITH_REDIS.md)
+- [Generating PDFs with Playwright](docs/10_GENERATING_PDF_WITH_PLAYWRIGHT.md)

@@ -36,4 +36,6 @@ urlpatterns = [
     path("send-email/", views.send_email_to_user, name="send_email_to_user"),
     
     path("logging-message/", views.logging_message, name="logging_message"),
+
+    path("users-pdf/", views.users_page, name="users_page")
 ]
